@@ -7,18 +7,17 @@ import {
   Button,
   CircularProgress,
   Typography,
-  Card,
-  CardContent,
-  CardActions,
-  IconButton,
-  Avatar,
-  Stack,
   Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  IconButton,
 } from "@mui/material";
-import Grid from "@mui/material/Grid";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
-import LocalHospitalIcon from "@mui/icons-material/LocalHospital";
 
 const DoctorPage = () => {
   const [doctors, setDoctors] = useState([]);
@@ -76,7 +75,7 @@ const DoctorPage = () => {
       </Typography>
 
       {userRole?.toLowerCase() === "admin" && (
-        <Box textAlign="right" mt={4}>
+        <Box textAlign="right" mb={2}>
           <Button
             variant="contained"
             color="primary"
@@ -98,50 +97,38 @@ const DoctorPage = () => {
           <Typography variant="h6">No doctors found</Typography>
         </Paper>
       ) : (
-        <Grid container spacing={3} sx={{ mt: 2 }}>
-          {doctors.map((doctor) => (
-            <Grid item xs={12} sm={6} md={4} lg={3} key={doctor.doctorId}>
-              <Card
-                sx={{
-                  borderRadius: 3,
-                  boxShadow: 4,
-                  p: 2,
-                  transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                  "&:hover": {
-                    transform: "translateY(-5px)",
-                    boxShadow: 6,
-                  },
-                }}
-              >
-                <Stack alignItems="center" spacing={2}>
-                  <Avatar
-                    sx={{
-                      width: 72,
-                      height: 72,
-                      bgcolor: "#1976d2",
-                    }}
+        <TableContainer component={Paper} sx={{ mt: 2 }}>
+          <Table>
+            <TableHead>
+              <TableRow sx={{ backgroundColor: "#1976d2" }}>
+                <TableCell sx={{ color: "white", fontWeight: "bold" }}>
+                  Name
+                </TableCell>
+                <TableCell sx={{ color: "white", fontWeight: "bold" }}>
+                  Specialization
+                </TableCell>
+                <TableCell sx={{ color: "white", fontWeight: "bold" }}>
+                  Hospital ID
+                </TableCell>
+                {userRole?.toLowerCase() === "admin" && (
+                  <TableCell
+                    align="center"
+                    sx={{ color: "white", fontWeight: "bold" }}
                   >
-                    <LocalHospitalIcon sx={{ fontSize: 40 }} />
-                  </Avatar>
+                    Actions
+                  </TableCell>
+                )}
+              </TableRow>
+            </TableHead>
 
-                  <CardContent sx={{ textAlign: "center", pt: 0 }}>
-                    <Typography variant="h6" fontWeight="bold">
-                      {doctor.name}
-                    </Typography>
-                    <Typography
-                      variant="body1"
-                      color="text.secondary"
-                      sx={{ mt: 0.5 }}
-                    >
-                      {doctor.specialization}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" mt={0.5}>
-                      🏥 Hospital ID: {doctor.hospitalId}
-                    </Typography>
-                  </CardContent>
-
+            <TableBody>
+              {doctors.map((doctor) => (
+                <TableRow key={doctor.doctorId} hover>
+                  <TableCell>{doctor.name}</TableCell>
+                  <TableCell>{doctor.specialization}</TableCell>
+                  <TableCell>{doctor.hospitalId}</TableCell>
                   {userRole?.toLowerCase() === "admin" && (
-                    <CardActions sx={{ gap: 1 }}>
+                    <TableCell align="center">
                       <IconButton
                         color="primary"
                         onClick={() => handleEdit(doctor)}
@@ -154,13 +141,13 @@ const DoctorPage = () => {
                       >
                         <DeleteIcon />
                       </IconButton>
-                    </CardActions>
+                    </TableCell>
                   )}
-                </Stack>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       )}
     </Box>
   );
